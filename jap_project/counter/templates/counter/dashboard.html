@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jap Counter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #fff7e8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            background: #e67e22;
+            color: white;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        select {
+            padding: 10px;
+            margin: 15px;
+        }
+
+        h1 {
+            color: #a34c00;
+            font-size: 55px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>🙏 Jap Counter 🙏</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <select name="mantra" required>
+            <option value="">Select Mantra</option>
+
+            {% for mantra in mantras %}
+            <option value="{{ mantra.id }}">
+                {{ mantra.mantra_name }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <br>
+
+        <button type="submit" name="action" value="add">
+            +1 Jap
+        </button>
+
+        <button type="submit" name="action" value="reset">
+            Reset
+        </button>
+
+    </form>
+
+    {% for history in histories %}
+
+        <h3>{{ history.mantra.mantra_name }}</h3>
+
+        <h1>{{ history.jap_count }}</h1>
+
+        <p>Completed Mala: {{ history.completed_malas }}</p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
